@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Motion Habitat - 运动栖息地 Color System */
+  --background: #FDFCF9;
+  --foreground: #101828;
+  --card: #FFFFFF;
+  --card-foreground: #101828;
+  --popover: #FFFFFF;
+  --popover-foreground: #101828;
+  
+  /* Habitat Green - Primary (逛逛人) */
+  --primary: #12B76A;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary - Warm subtle backgrounds */
+  --secondary: #F5F3EE;
+  --secondary-foreground: #344054;
+  
+  /* Muted - Soft neutrals */
+  --muted: #EDE9E3;
+  --muted-foreground: #667085;
+  
+  /* Accent Orange - 冲冲人 */
+  --accent: #FF7A1A;
+  --accent-foreground: #FFFFFF;
+  
+  /* Recovery Blue - 稳稳人 */
+  --recovery: #2F80ED;
+  
+  /* Night Purple - 夜夜人 */
+  --social: #7B61FF;
+  
+  /* Motion Bean Colors */
+  --bean-wenwen: #2F80ED;
+  --bean-guangguang: #12B76A;
+  --bean-chongchong: #FF7A1A;
+  --bean-yeye: #7B61FF;
+  
+  /* Habitat Warm Tones */
+  --habitat-warm: #FDF8F3;
+  --habitat-glow: #FEF3E7;
+  --habitat-soft: #F7F4EF;
+  
+  --destructive: #F04438;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E8E4DC;
+  --input: #E8E4DC;
+  --ring: #12B76A;
+  
+  /* Charts */
+  --chart-1: #12B76A;
+  --chart-2: #FF7A1A;
+  --chart-3: #2F80ED;
+  --chart-4: #7B61FF;
+  --chart-5: #F79009;
+  
+  --radius: 1rem;
+  
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #101828;
+  --sidebar-primary: #12B76A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F5F3EE;
+  --sidebar-accent-foreground: #344054;
+  --sidebar-border: #E8E4DC;
+  --sidebar-ring: #12B76A;
+}
+
+.dark {
+  --background: #0F0E0C;
+  --foreground: #F5F5F6;
+  --card: #1A1815;
+  --card-foreground: #F5F5F6;
+  --popover: #1A1815;
+  --popover-foreground: #F5F5F6;
+  --primary: #32D583;
+  --primary-foreground: #0F0E0C;
+  --secondary: #252219;
+  --secondary-foreground: #CECFD2;
+  --muted: #252219;
+  --muted-foreground: #94969C;
+  --accent: #FF8C3A;
+  --accent-foreground: #0F0E0C;
+  --destructive: #F97066;
+  --destructive-foreground: #0F0E0C;
+  --border: #3D3830;
+  --input: #3D3830;
+  --ring: #32D583;
+  
+  /* Motion Bean Colors - Dark */
+  --bean-wenwen: #53B1FD;
+  --bean-guangguang: #32D583;
+  --bean-chongchong: #FF8C3A;
+  --bean-yeye: #9B8AFB;
+  
+  /* Habitat Warm Tones - Dark */
+  --habitat-warm: #1A1815;
+  --habitat-glow: #252016;
+  --habitat-soft: #1F1C18;
+  
+  --chart-1: #32D583;
+  --chart-2: #FF8C3A;
+  --chart-3: #53B1FD;
+  --chart-4: #9B8AFB;
+  --chart-5: #FDB022;
+  --sidebar: #1A1815;
+  --sidebar-foreground: #F5F5F6;
+  --sidebar-primary: #32D583;
+  --sidebar-primary-foreground: #0F0E0C;
+  --sidebar-accent: #252219;
+  --sidebar-accent-foreground: #CECFD2;
+  --sidebar-border: #3D3830;
+  --sidebar-ring: #32D583;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Menlo', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-recovery: var(--recovery);
+  --color-social: var(--social);
+  /* Motion Bean Colors */
+  --color-bean-wenwen: var(--bean-wenwen);
+  --color-bean-guangguang: var(--bean-guangguang);
+  --color-bean-chongchong: var(--bean-chongchong);
+  --color-bean-yeye: var(--bean-yeye);
+  /* Habitat Colors */
+  --color-habitat-warm: var(--habitat-warm);
+  --color-habitat-glow: var(--habitat-glow);
+  --color-habitat-soft: var(--habitat-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area for mobile */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* Motion Habitat Animations */
+@keyframes bean-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes bean-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes habitat-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes energy-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(18, 183, 106, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(18, 183, 106, 0); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  25% { transform: scaleY(1.1) scaleX(0.95); }
+  50% { transform: scaleY(0.95) scaleX(1.05); }
+  75% { transform: scaleY(1.05) scaleX(0.98); }
+}
+
+.animate-bean-float {
+  animation: bean-float 3s ease-in-out infinite;
+}
+
+.animate-bean-breathe {
+  animation: bean-breathe 4s ease-in-out infinite;
+}
+
+.animate-habitat-glow {
+  animation: habitat-glow 3s ease-in-out infinite;
+}
+
+.animate-energy-pulse {
+  animation: energy-pulse 2s ease-in-out infinite;
+}
+
+.animate-flame-flicker {
+  animation: flame-flicker 0.5s ease-in-out infinite;
+}
+
+/* Habitat Card Styles */
+.habitat-card {
+  background: linear-gradient(135deg, var(--card) 0%, var(--habitat-soft) 100%);
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.habitat-card-warm {
+  background: linear-gradient(135deg, var(--habitat-warm) 0%, var(--habitat-glow) 100%);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 122, 26, 0.1);
+}
+
+/* Bean Type Gradients */
+.bean-wenwen-bg {
+  background: linear-gradient(135deg, #E8F4FD 0%, #D0E8FB 100%);
+}
+
+.bean-guangguang-bg {
+  background: linear-gradient(135deg, #E6F9EF 0%, #D0F4E4 100%);
+}
+
+.bean-chongchong-bg {
+  background: linear-gradient(135deg, #FEF3E7 0%, #FDE8D3 100%);
+}
+
+.bean-yeye-bg {
+  background: linear-gradient(135deg, #F0ECFD 0%, #E4DCFB 100%);
+}
+
+/* Floating Island Effect */
+.floating-island {
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.04);
+  border-radius: 1.5rem;
+}
